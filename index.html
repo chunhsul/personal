@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>程式教學作品集｜chunhsul</title>
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --card: #FFFFFF;
+      --border: #E5DEC9;
+      --text: #1E293B;
+      --muted: #526071;
+      --accent: #EA580C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 720px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 6px 20px rgba(30, 41, 59, 0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #F59E0B;
+      box-shadow: 0 12px 28px rgba(30, 41, 59, 0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #B45309;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .cta {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>📚 互動程式教學網頁</h1>
+    <p class="subtitle">選擇下方課程開始學習：</p>
+
+    <a class="card" href="./catch-apple/">
+      <span class="badge">國小六年級｜Scratch 3.0</span>
+      <h2>🍎 沙漠接蘋果大作戰（Scratch 3 互動教學）</h2>
+      <p>包含 HTML5 線上成品模擬器與 X 光座標雷達、5 位角色分工、彩色 Scratch 3 積木步驟教學、隨堂小測驗與程式小偵探抓蟲挑戰。</p>
+      <span class="cta">開始上課 →</span>
+    </a>
+  </main>
+</body>
+</html>

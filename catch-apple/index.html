@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratch 3 程式課｜沙漠接蘋果大作戰（國小六年級）</title>
+  <meta name="description" content="專為國小六年級設計的 Scratch 3《接蘋果》HTML5 互動教學網頁，包含線上試玩模擬、角色分工、彩色積木步驟拆解、概念測驗與除錯挑戰。" />
+  <style>
+    :root {
+      --bg-page: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EFE6;
+      --border-soft: #E5DEC9;
+      --text-main: #1E293B;
+      --text-muted: #526071;
+      --accent-sun: #F59E0B;
+      --accent-coral: #EF4444;
+      --accent-sky: #0EA5E9;
+      --accent-leaf: #16A34A;
+
+      /* Official Scratch 3.0 Category Colors */
+      --sc-motion: #4C97FF;
+      --sc-motion-dark: #3373CC;
+      --sc-looks: #9966FF;
+      --sc-looks-dark: #774DCB;
+      --sc-events: #FFBF00;
+      --sc-events-dark: #CC9900;
+      --sc-control: #FFAB19;
+      --sc-control-dark: #CF8B17;
+      --sc-sensing: #5CB1D6;
+      --sc-sensing-dark: #2E8EB8;
+      --sc-operators: #59C059;
+      --sc-operators-dark: #389438;
+      --sc-variables: #FF8C1A;
+      --sc-variables-dark: #DB6E00;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 6px 20px rgba(30, 41, 59, 0.06);
+      --shadow-hover: 0 10px 28px rgba(30, 41, 59, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400E;
+      white-space: nowrap;
+    }
+
+    .progress-bar-wrap {
+      width: 68px;
+      height: 8px;
+      background: #FDE68A;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B, #16A34A);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #FFFDF7 0%, #FEF3C7 55%, #FFE4B5 100%);
+      border: 2px solid #F3D9A4;
+      border-radius: 26px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .grade-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: #B45309;
+      border: 1.5px solid #F59E0B;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #1E293B;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: #475569;
+      font-size: 1.03rem;
+    }
+
+    .hero-goals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .goal-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #E5DEC9;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #EA580C;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #C2410C;
+    }
+
+    .btn-primary:hover {
+      background: #DC2626;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #1E293B;
+      border-color: #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+
+    .btn-secondary:hover {
+      background: #F8FAFC;
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: #16A34A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    .btn-success:hover {
+      background: #15803D;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    /* Hero Visual Preview Card */
+    .hero-stage-card {
+      background: #FFFFFF;
+      border: 2px solid #E5DEC9;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-cast {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mini-cast-item {
+      background: #FAF7F0;
+      border: 1.5px solid #EAE2CE;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-cast-item strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .mini-cast-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section {
+      margin-bottom: 44px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #1E293B;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Playable Simulator Section */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #CBD5E1;
+      background: #FDE68A;
+      user-select: none;
+    }
+
+    #scratchCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sim-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .touch-pads {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pad-btn {
+      min-width: 56px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #94A3B8;
+      background: #F8FAFC;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+
+    .pad-btn:active, .pad-btn.active {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #93C5FD;
+    }
+
+    .radar-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #F0F9FF;
+      border: 1.5px solid #7DD3FC;
+      color: #0369A1;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .radar-toggle input {
+      accent-color: #0284C7;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .telemetry-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .telemetry-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .telemetry-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-top: 2px;
+    }
+
+    .sim-guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sim-guide-list li {
+      background: #FAF7F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      border-left: 4px solid #F59E0B;
+    }
+
+    .sim-guide-list li strong {
+      color: #0F172A;
+    }
+
+    /* Setup & Cast Grid */
+    .prep-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .prep-box {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .prep-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prep-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pill-var {
+      display: inline-block;
+      background: var(--sc-variables);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border-bottom: 2px solid var(--sc-variables-dark);
+      margin-right: 4px;
+    }
+
+    .pill-broadcast {
+      display: inline-block;
+      background: var(--sc-events);
+      color: #422006;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border-bottom: 2px solid var(--sc-events-dark);
+    }
+
+    .sprites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .sprite-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      cursor: pointer;
+    }
+
+    .sprite-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #F59E0B;
+    }
+
+    .sprite-avatar {
+      height: 82px;
+      background: #FAF7F0;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+    }
+
+    .sprite-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sprite-en {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #475569;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .sprite-meta {
+      font-size: 0.82rem;
+      color: #64748B;
+      background: #F8FAFC;
+      padding: 6px 10px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .sprite-role {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    /* Step-by-step Tutorial Tabs */
+    .lesson-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #F59E0B;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+    }
+
+    .tab-check {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: transparent;
+      font-size: 0.75rem;
+    }
+
+    .tab-btn.done .tab-check {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .lesson-panel {
+      display: none;
+    }
+
+    .lesson-panel.active {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lesson-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    .lesson-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lesson-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #FAF7F0;
+      border: 2px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-title-wrap h3 {
+      margin: 0;
+      font-size: 1.32rem;
+    }
+
+    .lesson-title-wrap p {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .scripts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .script-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .script-box-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .script-badge {
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .explain-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tip-callout {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      color: #78350F;
+      margin-bottom: 18px;
+    }
+
+    .tip-callout strong {
+      color: #92400E;
+    }
+
+    .lesson-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 2px solid #F1F5F9;
+    }
+
+    /* =========================================
+       AUTHENTIC SCRATCH 3.0 CSS BLOCK RENDERER
+       ========================================= */
+    .sc-workspace {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .sc-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+      user-select: none;
+    }
+
+    .sc-block {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(0, 0, 0, 0.18);
+      border-bottom-width: 3px;
+      margin-top: -1px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    /* Hat block (rounded dome top) */
+    .sc-hat {
+      border-top-left-radius: 22px 14px;
+      border-top-right-radius: 22px 14px;
+      padding-top: 10px;
+      margin-top: 0;
+    }
+
+    /* Cap block (flat bottom, like stop all) */
+    .sc-cap {
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* Category Colors */
+    .sc-events    { background: var(--sc-events);    border-color: var(--sc-events-dark);    color: #3D2800; }
+    .sc-control   { background: var(--sc-control);   border-color: var(--sc-control-dark);   color: #FFFFFF; }
+    .sc-motion    { background: var(--sc-motion);    border-color: var(--sc-motion-dark);    color: #FFFFFF; }
+    .sc-looks     { background: var(--sc-looks);     border-color: var(--sc-looks-dark);     color: #FFFFFF; }
+    .sc-sensing   { background: var(--sc-sensing);   border-color: var(--sc-sensing-dark);   color: #FFFFFF; }
+    .sc-operators { background: var(--sc-operators); border-color: var(--sc-operators-dark); color: #FFFFFF; }
+    .sc-variables { background: var(--sc-variables); border-color: var(--sc-variables-dark); color: #FFFFFF; }
+
+    /* C-Block (forever, repeat until, if) */
+    .sc-c-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: -1px;
+    }
+
+    .sc-c-head {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 5px 5px 5px 0;
+      border: 1.5px solid var(--sc-control-dark);
+      background: var(--sc-control);
+      color: #FFFFFF;
+      min-width: 170px;
+    }
+
+    .sc-c-body {
+      border-left: 14px solid var(--sc-control);
+      padding: 4px 0 4px 4px;
+      margin-left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      box-shadow: inset 1.5px 0 0 var(--sc-control-dark), -1.5px 0 0 var(--sc-control-dark);
+    }
+
+    .sc-c-foot {
+      height: 18px;
+      min-width: 120px;
+      width: 100%;
+      background: var(--sc-control);
+      border: 1.5px solid var(--sc-control-dark);
+      border-bottom-width: 3px;
+      border-radius: 0 5px 5px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Block Inputs & Reporters */
+    .sc-num {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      color: #1E293B;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      min-width: 24px;
+      justify-content: center;
+    }
+
+    .sc-drop {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.14);
+      color: inherit;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 12.5px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .sc-drop::after {
+      content: "▾";
+      font-size: 10px;
+      opacity: 0.85;
+    }
+
+    .sc-reporter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12.5px;
+      border: 1.5px solid rgba(0, 0, 0, 0.18);
+      color: #FFFFFF;
+    }
+
+    .sc-bool {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 12px;
+      font-size: 12.5px;
+      color: #FFFFFF;
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+    }
+
+    .sc-flag {
+      display: inline-block;
+      color: #15803D;
+      font-size: 15px;
+    }
+
+    /* Comparison Table (Apple vs Lightning) */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #E2E8F0;
+      margin-bottom: 18px;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .compare-table th {
+      background: #F1F5F9;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: #1E293B;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: #38BDF8;
+      background: #F0F9FF;
+    }
+
+    .quiz-opt.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+
+    .quiz-opt.wrong {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #7F1D1D;
+    }
+
+    .quiz-feedback {
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: #F0FDF4;
+      color: #166534;
+      border: 1.5px solid #86EFAC;
+    }
+
+    .quiz-feedback.no {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1.5px solid #FCA5A5;
+    }
+
+    /* Detective / Challenge Cards */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .challenge-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .challenge-tag {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-bug { background: #FEE2E2; color: #B91C1C; }
+    .tag-sound { background: #E0E7FF; color: #3730A3; }
+    .tag-feel { background: #FEF3C7; color: #92400E; }
+    .tag-boss { background: #DCFCE7; color: #166534; }
+
+    .challenge-card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+    }
+
+    .challenge-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 4px;
+      background: #F8FAFC;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: #1E293B;
+    }
+
+    .hint-box.open {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 2px solid var(--border-soft);
+      background: #FFFFFF;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .prep-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 8px 14px;
+      }
+      .container {
+        padding: 18px 14px 48px;
+      }
+      .hero-cast {
+        grid-template-columns: 1fr;
+      }
+      .scripts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M32 16C45 16 56 22 56 36C56 49 45 58 32 58C19 58 8 49 8 36C8 22 19 16 32 16Z" fill="#EC1C2C" stroke="#7F1D1D" stroke-width="3"/>
+            <path d="M32 17C32 10 36 6 41 6" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="42" cy="13" rx="7" ry="4" transform="rotate(-22 42 13)" fill="#22C55E"/>
+          </svg>
+        </span>
+        <span>Scratch 3 程式課｜接蘋果</span>
+      </a>
+
+      <nav class="nav-links" aria-label="課程導覽">
+        <a href="#play">1. 先玩玩看</a>
+        <a href="#cast">2. 認識角色</a>
+        <a href="#lessons">3. 拼積木實作</a>
+        <a href="#quiz">4. 隨堂測驗</a>
+        <a href="#challenges">5. 抓蟲挑戰</a>
+      </nav>
+
+      <div class="progress-pill" title="完成下方 5 個積木關卡即可達到 100%">
+        <span>關卡進度</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <span id="progressText">0/5</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <div class="grade-tag">國小六年級 資訊科技｜Scratch 3.0 遊戲專題</div>
+        <h1>沙漠接蘋果大作戰！<br>一步步做出自己的互動小遊戲</h1>
+        <p>
+          天上的鸚鵡邊飛邊丟下紅蘋果與閃電，地上的小螃蟹要靠你的方向鍵快速接住蘋果、閃開閃電！
+          今天我們一起拆解 <strong>接蘋果.sb3</strong> 裡面的每一組積木，學會做遊戲的核心秘密。
+        </p>
+        <div class="hero-goals">
+          <span class="goal-chip">📢 廣播訊息</span>
+          <span class="goal-chip">🧭 舞台 X / Y 座標</span>
+          <span class="goal-chip">🔁 迴圈與條件判斷</span>
+          <span class="goal-chip">🎲 隨機取數</span>
+          <span class="goal-chip">📦 分數與時間變數</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#play" class="btn btn-primary">▶ 先試玩成品遊戲</a>
+          <a href="#lessons" class="btn btn-secondary">🧱 直接看積木步驟</a>
+        </div>
+      </div>
+
+      <div class="hero-stage-card">
+        <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px; color:#92400E;">本課 4 位動起來的主角</div>
+        <div class="hero-cast">
+          <div class="mini-cast-item">
+            <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="32" cy="36" rx="18" ry="15" fill="#22C55E"/>
+              <path d="M18 32C10 22 14 14 26 24Z" fill="#16A34A"/>
+              <circle cx="42" cy="24" r="10" fill="#EF4444"/>
+              <path d="M50 23L59 27L50 30Z" fill="#FACC15"/>
+              <circle cx="45" cy="22" r="2.5" fill="#1E293B"/>
+            </svg>
+            <div>
+              <strong>Parrot 鸚鵡</strong>
+              <span>空中巡邏 ＋ 計時器</span>
+            </div>
+          </div>
+          <div class="mini-cast-item">
+            <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="32" cy="40" rx="18" ry="12" fill="#EF4444"/>
+              <circle cx="24" cy="28" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="40" cy="28" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="24" cy="28" r="1.8" fill="#1E293B"/>
+              <circle cx="40" cy="28" r="1.8" fill="#1E293B"/>
+              <path d="M14 34C6 28 8 18 16 22C13 26 16 28 19 26" fill="#DC2626"/>
+              <path d="M50 34C58 28 56 18 48 22C51 26 48 28 45 26" fill="#DC2626"/>
+            </svg>
+            <div>
+              <strong>Crab 螃蟹</strong>
+              <span>方向鍵左右接蘋果</span>
+            </div>
+          </div>
+          <div class="mini-cast-item">
+            <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 16C45 16 55 23 55 36C55 49 44 58 32 58C20 58 9 49 9 36C9 23 19 16 32 16Z" fill="#EC1C2C"/>
+              <path d="M32 16C32 10 36 6 41 6" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="42" cy="13" rx="7" ry="4" transform="rotate(-20 42 13)" fill="#22C55E"/>
+            </svg>
+            <div>
+              <strong>Apple 蘋果</strong>
+              <span>接到就 +1 分</span>
+            </div>
+          </div>
+          <div class="mini-cast-item">
+            <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="36,4 16,34 30,34 22,60 48,26 34,26" fill="#FAEC00" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <strong>Lightning 閃電</strong>
+              <span>躲開！打到 -1 分</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Playable HTML5 Simulator -->
+    <section id="play" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">1</span> 先玩玩看：遊戲成品互動模擬器</h2>
+          <p class="section-desc">先用鍵盤「空白鍵」與「←」「→」方向鍵試玩看看！你也可以打開「X 光座標雷達」，偷看角色背後的 Scratch 座標數值。</p>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div class="card">
+          <div class="stage-wrapper">
+            <canvas id="scratchCanvas" width="480" height="360"></canvas>
+          </div>
+
+          <div class="sim-controls">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btnStartGame" class="btn btn-primary btn-sm">▶ 空白鍵／開始遊戲</button>
+              <button type="button" id="btnResetGame" class="btn btn-secondary btn-sm">🚩 重新按綠旗</button>
+            </div>
+
+            <div class="touch-pads" aria-label="觸控方向鍵">
+              <button type="button" id="padLeft" class="pad-btn" aria-label="向左移動">⬅</button>
+              <button type="button" id="padRight" class="pad-btn" aria-label="向右移動">➡</button>
+            </div>
+
+            <label class="radar-toggle">
+              <input type="checkbox" id="toggleRadar" />
+              <span>開啟 X 光座標雷達</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px; font-size:1.12rem;">🔍 即時觀察窗（對應 Scratch 積木）</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            試玩時注意看下方數字怎麼變，等一下寫程式就會馬上懂！
+          </p>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-box">
+              <div class="telemetry-label">變數：分數</div>
+              <div class="telemetry-val" id="telScore">0</div>
+            </div>
+            <div class="telemetry-box">
+              <div class="telemetry-label">變數：時間（目標 50 秒）</div>
+              <div class="telemetry-val" id="telTime">0 秒</div>
+            </div>
+            <div class="telemetry-box">
+              <div class="telemetry-label">螃蟹座標 (x, y)</div>
+              <div class="telemetry-val" id="telCrab">(0, -163)</div>
+            </div>
+            <div class="telemetry-box">
+              <div class="telemetry-label">鸚鵡座標 (x, y)</div>
+              <div class="telemetry-val" id="telParrot">(0, 122)</div>
+            </div>
+          </div>
+
+          <ul class="sim-guide-list">
+            <li><strong>仔細看掉落位置：</strong>蘋果和閃電都不是亂出現的，它們都先「定位到鸚鵡」再往下掉！</li>
+            <li><strong>比較掉落速度：</strong>蘋果每次 <code>y 改變 -5</code>，閃電每次 <code>y 改變 -10</code>，所以閃電掉得比蘋果快一倍！</li>
+            <li><strong>小彩蛋發現了嗎？</strong>開場文字寫「時間 60 秒」，但原檔積木設定到 <code>50</code> 秒就停止全部了——待會在第 5 區一起抓蟲！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Stage Setup & Cast -->
+    <section id="cast" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">2</span> 開工前準備：舞台、變數、廣播與 5 位角色</h2>
+          <p class="section-desc">寫程式就像拍電影，先把背景佈置好、記分板準備好，再把 5 位演員請上舞台。</p>
+        </div>
+      </div>
+
+      <div class="prep-banner">
+        <div class="prep-box">
+          <h3>🏜️ 舞台背景</h3>
+          <p>從內建背景庫挑選 <strong>Desert（沙漠）</strong>。舞台本身不用放程式積木。</p>
+        </div>
+        <div class="prep-box">
+          <h3>📦 建立 2 個變數</h3>
+          <p>
+            到橘色「變數」區建立 <span class="pill-var">分數</span> 與 <span class="pill-var">時間</span>（適用於所有角色），並勾選顯示在舞台上。
+          </p>
+        </div>
+        <div class="prep-box">
+          <h3>📢 認識廣播訊息</h3>
+          <p>
+            廣播就像校園麥克風！當玩家按空白鍵，開場文字喊一聲 <span class="pill-broadcast">開始遊戲</span>，其他 4 個角色就會同時開工！
+          </p>
+        </div>
+      </div>
+
+      <div class="sprites-grid">
+        <article class="sprite-card" data-jump="lesson-1">
+          <div class="sprite-avatar">
+            <svg width="145" height="58" viewBox="0 0 180 64" aria-hidden="true">
+              <rect x="4" y="4" width="172" height="56" rx="10" fill="#F5F3FF" stroke="#9966FF" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="90" y="27" text-anchor="middle" fill="#7C3AED" font-size="11.5" font-weight="800">時間60秒，接到蘋果加1分</text>
+              <text x="90" y="47" text-anchor="middle" fill="#7C3AED" font-size="11.5" font-weight="800">被電擊中扣1分，按空白鍵開始</text>
+            </svg>
+          </div>
+          <h3>開場說明文字 <span class="sprite-en">Sprite1</span></h3>
+          <div class="sprite-meta">大小：100｜起始：(26, -73)<br>製作方式：用畫筆工具打字</div>
+          <p class="sprite-role">遊戲開場公告牌，按下空白鍵後發送廣播並把自己藏起來。</p>
+        </article>
+
+        <article class="sprite-card" data-jump="lesson-2">
+          <div class="sprite-avatar">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="32" cy="36" rx="18" ry="15" fill="#22C55E"/>
+              <path d="M18 32C10 22 14 14 26 24Z" fill="#16A34A"/>
+              <circle cx="42" cy="24" r="10" fill="#EF4444"/>
+              <path d="M50 23L59 27L50 30Z" fill="#FACC15"/>
+              <circle cx="45" cy="22" r="2.5" fill="#1E293B"/>
+            </svg>
+          </div>
+          <h3>鸚鵡 <span class="sprite-en">Parrot</span></h3>
+          <div class="sprite-meta">大小：50｜起始：(0, 122)<br>造型：parrot-a、parrot-b</div>
+          <p class="sprite-role">在天空左右巡邏拍翅膀，同時兼任「碼表裁判」負責計算時間。</p>
+        </article>
+
+        <article class="sprite-card" data-jump="lesson-3">
+          <div class="sprite-avatar">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="32" cy="40" rx="18" ry="12" fill="#EF4444"/>
+              <circle cx="24" cy="28" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="40" cy="28" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="24" cy="28" r="1.8" fill="#1E293B"/>
+              <circle cx="40" cy="28" r="1.8" fill="#1E293B"/>
+              <path d="M14 34C6 28 8 18 16 22C13 26 16 28 19 26" fill="#DC2626"/>
+              <path d="M50 34C58 28 56 18 48 22C51 26 48 28 45 26" fill="#DC2626"/>
+            </svg>
+          </div>
+          <h3>螃蟹 <span class="sprite-en">Crab</span></h3>
+          <div class="sprite-meta">大小：50｜起始：(0, -163)<br>造型：crab-a、crab-b</div>
+          <p class="sprite-role">由玩家用鍵盤「向左鍵／向右鍵」操控，邊走邊揮舞大螯！</p>
+        </article>
+
+        <article class="sprite-card" data-jump="lesson-4">
+          <div class="sprite-avatar">
+            <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 16C45 16 55 23 55 36C55 49 44 58 32 58C20 58 9 49 9 36C9 23 19 16 32 16Z" fill="#EC1C2C"/>
+              <path d="M32 16C32 10 36 6 41 6" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="42" cy="13" rx="7" ry="4" transform="rotate(-20 42 13)" fill="#22C55E"/>
+            </svg>
+          </div>
+          <h3>蘋果 <span class="sprite-en">Apple</span></h3>
+          <div class="sprite-meta">大小：30｜造型：apple<br>掉落速度：y 改變 -5</div>
+          <p class="sprite-role">隨機等待 0.5～2 秒後從鸚鵡位置落下，碰到螃蟹就 +1 分。</p>
+        </article>
+
+        <article class="sprite-card" data-jump="lesson-5">
+          <div class="sprite-avatar">
+            <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="36,4 16,34 30,34 22,60 48,26 34,26" fill="#FAEC00" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>閃電 <span class="sprite-en">Lightning</span></h3>
+          <div class="sprite-meta">大小：50｜造型：Lightning<br>掉落速度：y 改變 -10</div>
+          <p class="sprite-role">隨機等待 3～5 秒後高速劈下，被擊中會讓分數 -1 分！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Step-by-Step Scratch Blocks -->
+    <section id="lessons" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">3</span> 動手拼積木：5 大角色程式拆解</h2>
+          <p class="section-desc">照著關卡 1 到 5 依序在 Scratch 3 拼出積木，拼完一關就按「我拼好了！」打勾升級進度。</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="lesson-tabs" role="tablist" aria-label="角色教學關卡">
+        <button type="button" class="tab-btn active" role="tab" data-target="lesson-1" aria-selected="true">
+          <span class="tab-check">✓</span> 關卡 1：開場文字
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-target="lesson-2" aria-selected="false">
+          <span class="tab-check">✓</span> 關卡 2：鸚鵡
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-target="lesson-3" aria-selected="false">
+          <span class="tab-check">✓</span> 關卡 3：螃蟹
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-target="lesson-4" aria-selected="false">
+          <span class="tab-check">✓</span> 關卡 4：蘋果
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-target="lesson-5" aria-selected="false">
+          <span class="tab-check">✓</span> 關卡 5：閃電
+        </button>
+      </div>
+
+      <div class="card">
+
+        <!-- LESSON 1: Sprite1 -->
+        <div id="lesson-1" class="lesson-panel active">
+          <div class="lesson-header-bar">
+            <div class="lesson-title-wrap">
+              <div class="lesson-icon-box">📢</div>
+              <div>
+                <h3>關卡 1：開場說明文字（Sprite1）</h3>
+                <p>任務目標：按綠旗時顯示遊戲規則，按空白鍵後廣播「開始遊戲」並消失。</p>
+              </div>
+            </div>
+            <span style="font-size:0.86rem; font-weight:700; color:#64748B;">程式數量：2 段</span>
+          </div>
+
+          <div class="scripts-grid">
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 A</span> 按下綠旗，出現規則說明
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當 <span class="sc-flag">⚑</span> 被點擊</div>
+                  <div class="sc-block sc-motion">定位到 x: <span class="sc-num">26</span> y: <span class="sc-num">-73</span></div>
+                  <div class="sc-block sc-looks">顯示</div>
+                </div>
+              </div>
+              <ol class="explain-list">
+                <li><strong>歸位（初始化）：</strong>每次重玩遊戲，文字都乖乖回到舞台中下方 <code>(26, -73)</code>。</li>
+                <li><strong>記得「顯示」：</strong>因為上一局玩的時候文字被藏起來了，重按綠旗一定要讓它再出現！</li>
+              </ol>
+            </div>
+
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 B</span> 按空白鍵，吹響開始哨聲！
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當 <span class="sc-drop">空白</span> 鍵被按下</div>
+                  <div class="sc-block sc-events">廣播訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-block sc-looks">隱藏</div>
+                </div>
+              </div>
+              <ol class="explain-list">
+                <li><strong>廣播訊息：</strong>點下拉選單選「新訊息」，輸入 <code>開始遊戲</code>。</li>
+                <li><strong>功成身退：</strong>發出指令後馬上 <code>隱藏</code>，才不會擋住接下來的遊戲畫面。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tip-callout">
+            <strong>💡 運算思維小筆記｜什麼是「事件驅動」與「廣播」？</strong><br>
+            如果所有角色都用「當綠旗被點擊」，玩家還沒看完規則，蘋果就開始掉下來了！透過 <code>廣播訊息 [開始遊戲]</code>，就能等玩家準備好按下空白鍵，再讓所有角色一起開跑。
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn btn-success btn-sm done-toggle" data-lesson="lesson-1">✅ 關卡 1 我拼好了！</button>
+            <button type="button" class="btn btn-secondary btn-sm next-lesson" data-next="lesson-2">下一關：鸚鵡 ➡</button>
+          </div>
+        </div>
+
+        <!-- LESSON 2: Parrot -->
+        <div id="lesson-2" class="lesson-panel">
+          <div class="lesson-header-bar">
+            <div class="lesson-title-wrap">
+              <div class="lesson-icon-box">🦜</div>
+              <div>
+                <h3>關卡 2：鸚鵡（Parrot）</h3>
+                <p>任務目標：大小設為 50，一邊在天空左右巡邏拍翅膀，一邊當計時裁判！</p>
+              </div>
+            </div>
+            <span style="font-size:0.86rem; font-weight:700; color:#64748B;">程式數量：2 段（同時執行）</span>
+          </div>
+
+          <div class="scripts-grid">
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 A</span> 空中巡邏 ＋ 拍翅膀動畫
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-block sc-motion">迴轉方式設為 <span class="sc-drop">左-右</span></div>
+                  <div class="sc-block sc-motion">定位到 x: <span class="sc-num">0</span> y: <span class="sc-num">122</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">重複無限次</div>
+                    <div class="sc-c-body">
+                      <div class="sc-block sc-motion">移動 <span class="sc-num">5</span> 點</div>
+                      <div class="sc-block sc-control">等待 <span class="sc-num">0.2</span> 秒</div>
+                      <div class="sc-block sc-looks">造型換成下一個</div>
+                      <div class="sc-block sc-motion">碰到邊緣就反彈</div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                </div>
+              </div>
+              <ol class="explain-list">
+                <li><strong>為什麼要設「左-右」？</strong>如果沒設，鸚鵡撞牆回頭時會整隻「頭下腳上」倒著飛喔！</li>
+                <li><strong>飛在天空：</strong><code>y: 122</code> 靠近舞台上方，讓底下的蘋果有足夠空間往下掉。</li>
+                <li><strong>拍翅膀秘訣：</strong>每 <code>0.2</code> 秒切換一次 <code>parrot-a / parrot-b</code> 造型，看起來就像在飛。</li>
+              </ol>
+            </div>
+
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 B</span> 遊戲碼表計時器
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-block sc-variables">變數 <span class="sc-drop">時間</span> 設為 <span class="sc-num">0</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">
+                      重複直到
+                      <span class="sc-bool sc-operators">
+                        <span class="sc-reporter sc-variables">時間</span> = <span class="sc-num">50</span>
+                      </span>
+                    </div>
+                    <div class="sc-c-body">
+                      <div class="sc-block sc-control">等待 <span class="sc-num">1</span> 秒</div>
+                      <div class="sc-block sc-variables">變數 <span class="sc-drop">時間</span> 改變 <span class="sc-num">1</span></div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                  <div class="sc-block sc-cap sc-control">停止 <span class="sc-drop">全部</span></div>
+                </div>
+              </div>
+              <ol class="explain-list">
+                <li><strong>每次重玩要歸零：</strong>先把 <code>時間</code> 設為 <code>0</code>。</li>
+                <li><strong>每一秒加 1：</strong>使用 <code>重複直到</code>，只要時間還沒到 <code>50</code>，就等 1 秒、時間 +1。</li>
+                <li><strong>時間到喊停：</strong>跳出迴圈後執行 <code>停止 [全部]</code>，整個遊戲結束！</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tip-callout">
+            <strong>💡 運算思維小筆記｜為什麼「飛行」和「計時」要分成兩段程式？</strong><br>
+            飛行每 <code>0.2</code> 秒動一次，計時每 <code>1</code> 秒數一次。如果塞在同一串積木裡，鸚鵡會被「等 1 秒」拖慢！拆成兩段都聽 <code>當收到訊息 [開始遊戲]</code>，就能做到<strong>平行處理</strong>（一邊飛、一邊數秒）。
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn btn-success btn-sm done-toggle" data-lesson="lesson-2">✅ 關卡 2 我拼好了！</button>
+            <button type="button" class="btn btn-secondary btn-sm next-lesson" data-next="lesson-3">下一關：螃蟹 ➡</button>
+          </div>
+        </div>
+
+        <!-- LESSON 3: Crab -->
+        <div id="lesson-3" class="lesson-panel">
+          <div class="lesson-header-bar">
+            <div class="lesson-title-wrap">
+              <div class="lesson-icon-box">🦀</div>
+              <div>
+                <h3>關卡 3：螃蟹（Crab）</h3>
+                <p>任務目標：大小設為 50，放在沙灘底部，用鍵盤「向左鍵」和「向右鍵」左右移動。</p>
+              </div>
+            </div>
+            <span style="font-size:0.86rem; font-weight:700; color:#64748B;">程式數量：1 段主要程式</span>
+          </div>
+
+          <div class="scripts-grid">
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 A</span> 鍵盤偵測 ＋ 橫著走動畫
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-block sc-motion">定位到 x: <span class="sc-num">0</span> y: <span class="sc-num">-163</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">重複無限次</div>
+                    <div class="sc-c-body">
+                      <div class="sc-c-wrap">
+                        <div class="sc-c-head">
+                          如果
+                          <span class="sc-bool sc-sensing">按鍵 <span class="sc-drop">向右鍵</span> 被按下？</span>
+                          那麼
+                        </div>
+                        <div class="sc-c-body">
+                          <div class="sc-block sc-looks">造型換成下一個</div>
+                          <div class="sc-block sc-control">等待 <span class="sc-num">0.1</span> 秒</div>
+                          <div class="sc-block sc-motion">x 改變 <span class="sc-num">10</span></div>
+                        </div>
+                        <div class="sc-c-foot"></div>
+                      </div>
+
+                      <div class="sc-c-wrap">
+                        <div class="sc-c-head">
+                          如果
+                          <span class="sc-bool sc-sensing">按鍵 <span class="sc-drop">向左鍵</span> 被按下？</span>
+                          那麼
+                        </div>
+                        <div class="sc-c-body">
+                          <div class="sc-block sc-looks">造型換成下一個</div>
+                          <div class="sc-block sc-control">等待 <span class="sc-num">0.1</span> 秒</div>
+                          <div class="sc-block sc-motion">x 改變 <span class="sc-num">-10</span></div>
+                        </div>
+                        <div class="sc-c-foot"></div>
+                      </div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="script-box" style="justify-content:center;">
+              <div class="script-box-title">🧭 搞懂 X 座標的「正」與「負」</div>
+              <svg viewBox="0 0 320 135" width="100%" style="background:#FFFFFF; border-radius:12px; border:1.5px solid #E2E8F0;" aria-label="Scratch X軸座標示意圖">
+                <line x1="24" y1="68" x2="296" y2="68" stroke="#94A3B8" stroke-width="3"/>
+                <polygon points="296,68 286,62 286,74" fill="#94A3B8"/>
+                <polygon points="24,68 34,62 34,74" fill="#94A3B8"/>
+                <line x1="160" y1="32" x2="160" y2="104" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+                <circle cx="160" cy="68" r="6" fill="#0F172A"/>
+                <text x="160" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">中心 x = 0</text>
+                <text x="34" y="92" font-size="12" font-weight="800" fill="#DC2626">← 往左：x 減少 (-10)</text>
+                <text x="286" y="92" text-anchor="end" font-size="12" font-weight="800" fill="#16A34A">往右：x 增加 (+10) →</text>
+                <text x="24" y="54" font-size="11" font-weight="700" fill="#64748B">-240</text>
+                <text x="296" y="54" text-anchor="end" font-size="11" font-weight="700" fill="#64748B">+240</text>
+                <text x="160" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369A1">螃蟹固定在地面 y = -163，只改變 x！</text>
+              </svg>
+              <ol class="explain-list">
+                <li><strong>放進「重複無限次」：</strong>電腦才會每一瞬間都持續檢查玩家有沒有按鍵盤。</li>
+                <li><strong>兩個「如果」是上下排隊的：</strong>千萬不要把「向左鍵」塞進「向右鍵」的肚子裡喔！</li>
+                <li><strong>揮舞大螯：</strong>移動時順便 <code>造型換成下一個</code>，螃蟹走起來更有活力。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn btn-success btn-sm done-toggle" data-lesson="lesson-3">✅ 關卡 3 我拼好了！</button>
+            <button type="button" class="btn btn-secondary btn-sm next-lesson" data-next="lesson-4">下一關：蘋果 ➡</button>
+          </div>
+        </div>
+
+        <!-- LESSON 4: Apple -->
+        <div id="lesson-4" class="lesson-panel">
+          <div class="lesson-header-bar">
+            <div class="lesson-title-wrap">
+              <div class="lesson-icon-box">🍎</div>
+              <div>
+                <h3>關卡 4：蘋果（Apple）</h3>
+                <p>任務目標：大小設為 30，不定時從鸚鵡位置掉下來；碰到螃蟹就讓分數 +1！</p>
+              </div>
+            </div>
+            <span style="font-size:0.86rem; font-weight:700; color:#64748B;">程式數量：2 段</span>
+          </div>
+
+          <div class="scripts-grid">
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 A</span> 從鸚鵡身上隨機掉落
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">重複無限次</div>
+                    <div class="sc-c-body">
+                      <div class="sc-block sc-looks">隱藏</div>
+                      <div class="sc-block sc-control">
+                        等待
+                        <span class="sc-reporter sc-operators">在 <span class="sc-num">0.5</span> 到 <span class="sc-num">2</span> 間隨機取數</span>
+                        秒
+                      </div>
+                      <div class="sc-block sc-motion">定位到 <span class="sc-drop">Parrot</span></div>
+                      <div class="sc-block sc-looks">顯示</div>
+                      <div class="sc-c-wrap">
+                        <div class="sc-c-head">
+                          重複直到
+                          <span class="sc-bool sc-sensing">碰到 <span class="sc-drop">邊緣</span>？</span>
+                        </div>
+                        <div class="sc-c-body">
+                          <div class="sc-block sc-motion">y 改變 <span class="sc-num">-5</span></div>
+                        </div>
+                        <div class="sc-c-foot">↻</div>
+                      </div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                </div>
+              </div>
+              <ol class="explain-list">
+                <li><strong>先藏起來等一下：</strong>用綠色 <code>隨機取數 0.5 到 2</code>，讓每次掉蘋果的時間都不一樣，更好玩！</li>
+                <li><strong>瞬移到鸚鵡身上：</strong><code>定位到 [Parrot]</code> 再 <code>顯示</code>，看起來就像鸚鵡剛剛丟下來的！</li>
+                <li><strong>往下掉：</strong>Y 軸往下是負數，所以不斷執行 <code>y 改變 -5</code>，直到碰到最底部的邊緣。</li>
+              </ol>
+            </div>
+
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 B</span> 偵測碰到螃蟹就加分
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-block sc-variables">變數 <span class="sc-drop">分數</span> 設為 <span class="sc-num">0</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">重複無限次</div>
+                    <div class="sc-c-body">
+                      <div class="sc-c-wrap">
+                        <div class="sc-c-head">
+                          如果
+                          <span class="sc-bool sc-sensing">碰到 <span class="sc-drop">Crab</span>？</span>
+                          那麼
+                        </div>
+                        <div class="sc-c-body">
+                          <div class="sc-block sc-variables">變數 <span class="sc-drop">分數</span> 改變 <span class="sc-num">1</span></div>
+                          <div class="sc-block sc-looks">隱藏</div>
+                        </div>
+                        <div class="sc-c-foot"></div>
+                      </div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                </div>
+              </div>
+              <ol class="explain-list">
+                <li><strong>分數歸零：</strong>遊戲開始先把 <code>分數</code> 設為 <code>0</code>。</li>
+                <li><strong>關鍵一步「隱藏」：</strong>接到蘋果加 1 分後，立刻 <code>隱藏</code>！</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tip-callout">
+            <strong>💡 為什麼接到蘋果後一定要立刻「隱藏」？</strong><br>
+            在 Scratch 3 裡，角色被「隱藏」後，就不會再觸發 <code>碰到 [Crab]？</code> 的偵測！如果沒加 <code>隱藏</code>，蘋果穿過螃蟹身體的那半秒鐘會連續加好幾十分，分數就作弊爆表啦！
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn btn-success btn-sm done-toggle" data-lesson="lesson-4">✅ 關卡 4 我拼好了！</button>
+            <button type="button" class="btn btn-secondary btn-sm next-lesson" data-next="lesson-5">下一關：閃電 ➡</button>
+          </div>
+        </div>
+
+        <!-- LESSON 5: Lightning -->
+        <div id="lesson-5" class="lesson-panel">
+          <div class="lesson-header-bar">
+            <div class="lesson-title-wrap">
+              <div class="lesson-icon-box">⚡</div>
+              <div>
+                <h3>關卡 5：閃電（Lightning）</h3>
+                <p>任務目標：大小設為 50，用「複製蘋果程式＋修改 3 個數字」的工程師技巧快速完成！</p>
+              </div>
+            </div>
+            <span style="font-size:0.86rem; font-weight:700; color:#64748B;">程式數量：2 段（結構與蘋果相同）</span>
+          </div>
+
+          <table class="compare-table" aria-label="蘋果與閃電參數比較">
+            <thead>
+              <tr>
+                <th>調整項目</th>
+                <th>🍎 蘋果（Apple）</th>
+                <th>⚡ 閃電（Lightning）</th>
+                <th>遊戲效果變化</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>等待出現時間</strong></td>
+                <td>隨機 <code>0.5</code> ～ <code>2</code> 秒</td>
+                <td>隨機 <code>3</code> ～ <code>5</code> 秒</td>
+                <td>閃電比較少出現，不會滿天都是雷</td>
+              </tr>
+              <tr>
+                <td><strong>往下掉落速度</strong></td>
+                <td>y 改變 <code>-5</code></td>
+                <td>y 改變 <code>-10</code></td>
+                <td>速度加倍！玩家反應要更快</td>
+              </tr>
+              <tr>
+                <td><strong>碰到螃蟹分數</strong></td>
+                <td>分數改變 <code>1</code></td>
+                <td>分數改變 <code>-1</code></td>
+                <td>變成要閃躲的扣分障礙物</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="scripts-grid">
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 A</span> 間隔較久、高速落下的閃電
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">重複無限次</div>
+                    <div class="sc-c-body">
+                      <div class="sc-block sc-looks">隱藏</div>
+                      <div class="sc-block sc-control">
+                        等待
+                        <span class="sc-reporter sc-operators">在 <span class="sc-num">3</span> 到 <span class="sc-num">5</span> 間隨機取數</span>
+                        秒
+                      </div>
+                      <div class="sc-block sc-motion">定位到 <span class="sc-drop">Parrot</span></div>
+                      <div class="sc-block sc-looks">顯示</div>
+                      <div class="sc-c-wrap">
+                        <div class="sc-c-head">
+                          重複直到
+                          <span class="sc-bool sc-sensing">碰到 <span class="sc-drop">邊緣</span>？</span>
+                        </div>
+                        <div class="sc-c-body">
+                          <div class="sc-block sc-motion">y 改變 <span class="sc-num">-10</span></div>
+                        </div>
+                        <div class="sc-c-foot">↻</div>
+                      </div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="script-box">
+              <div class="script-box-title">
+                <span class="script-badge">程式 B</span> 擊中螃蟹扣 1 分
+              </div>
+              <div class="sc-workspace">
+                <div class="sc-stack">
+                  <div class="sc-block sc-hat sc-events">當收到訊息 <span class="sc-drop">開始遊戲</span></div>
+                  <div class="sc-block sc-variables">變數 <span class="sc-drop">分數</span> 設為 <span class="sc-num">0</span></div>
+                  <div class="sc-c-wrap">
+                    <div class="sc-c-head">重複無限次</div>
+                    <div class="sc-c-body">
+                      <div class="sc-c-wrap">
+                        <div class="sc-c-head">
+                          如果
+                          <span class="sc-bool sc-sensing">碰到 <span class="sc-drop">Crab</span>？</span>
+                          那麼
+                        </div>
+                        <div class="sc-c-body">
+                          <div class="sc-block sc-variables">變數 <span class="sc-drop">分數</span> 改變 <span class="sc-num">-1</span></div>
+                          <div class="sc-block sc-looks">隱藏</div>
+                        </div>
+                        <div class="sc-c-foot"></div>
+                      </div>
+                    </div>
+                    <div class="sc-c-foot">↻</div>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+                ✨ <strong>偷懶小密技：</strong>在 Scratch 3 裡，直接把蘋果的兩段積木用滑鼠拖曳到下方角色區的「Lightning」圖示上放開，就能一秒複製過去，再改那 3 個數字就好囉！
+              </p>
+            </div>
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn btn-success btn-sm done-toggle" data-lesson="lesson-5">✅ 關卡 5 我拼好了！</button>
+            <a href="#quiz" class="btn btn-primary btn-sm">前往隨堂小測驗 ➡</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Quiz -->
+    <section id="quiz" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">4</span> 動腦隨堂小測驗（4 題）</h2>
+          <p class="section-desc">看看你是不是真的搞懂了裡面的程式邏輯！點選答案馬上揭曉結果。</p>
+        </div>
+        <div id="quizScoreBadge" style="font-weight:800; background:#FFFFFF; border:2px solid var(--border-soft); padding:6px 14px; border-radius:999px; font-size:0.9rem;">
+          已答對：0 / 4 題
+        </div>
+      </div>
+
+      <div class="quiz-grid">
+        <!-- Q1 -->
+        <div class="quiz-card" data-q="1" data-ans="B">
+          <p class="quiz-q">Q1. 想讓沙灘上的螃蟹往「左邊」走，應該用哪一個積木？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-choice="A">A. x 改變 10</button>
+            <button type="button" class="quiz-opt" data-choice="B">B. x 改變 -10</button>
+            <button type="button" class="quiz-opt" data-choice="C">C. y 改變 -10</button>
+          </div>
+          <div class="quiz-feedback" data-ok="答對了！X 軸管左右，往右是正數（+10），往左是負數（-10）。" data-no="再想想看喔！X 軸才是左右方向，往左邊數字會變小，所以是 x 改變 -10。"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-card" data-q="2" data-ans="C">
+          <p class="quiz-q">Q2. 為什麼按下空白鍵後，鸚鵡、螃蟹、蘋果和閃電會同時動起來？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-choice="A">A. 因為它們全部都接了「當綠旗被點擊」</button>
+            <button type="button" class="quiz-opt" data-choice="B">B. 因為它們都碰到邊緣反彈了</button>
+            <button type="button" class="quiz-opt" data-choice="C">C. 因為開場文字發出了「開始遊戲」的廣播訊息</button>
+          </div>
+          <div class="quiz-feedback" data-ok="沒錯！廣播就像大聲公，大家一聽到「開始遊戲」就會一起出發！" data-no="差一點！看看關卡 1 和其他角色的帽子積木，大家都是在等「開始遊戲」的廣播訊息喔！"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-card" data-q="3" data-ans="A">
+          <p class="quiz-q">Q3. 蘋果每次「y 改變 -5」，閃電每次「y 改變 -10」，誰掉得比較快？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-choice="A">A. 閃電比較快（一次往下掉 10 格）</button>
+            <button type="button" class="quiz-opt" data-choice="B">B. 蘋果比較快（因為 -5 比 -10 大）</button>
+            <button type="button" class="quiz-opt" data-choice="C">C. 一樣快</button>
+          </div>
+          <div class="quiz-feedback" data-ok="完全正確！負號代表「往下」，數字 10 代表步伐更大，所以閃電速度是蘋果的兩倍！" data-no="小心陷阱喔！在這裡負號只代表「往下掉的方向」，10 步比 5 步大，所以閃電掉得更快！"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-card" data-q="4" data-ans="B">
+          <p class="quiz-q">Q4. 蘋果碰到螃蟹加 1 分後，如果不小心漏放了「隱藏」積木，會發生什麼事？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-choice="A">A. 蘋果會往上飛回天空</button>
+            <button type="button" class="quiz-opt" data-choice="B">B. 蘋果穿過螃蟹時會一直重複加分，分數瞬間爆表</button>
+            <button type="button" class="quiz-opt" data-choice="C">C. 遊戲會馬上停止全部</button>
+          </div>
+          <div class="quiz-feedback" data-ok="超厲害！因為電腦一秒偵測好幾十次，不隱藏的話一顆蘋果就會被算成好幾十分！" data-no="想想看「重複無限次」跑得有多快！蘋果穿過螃蟹的過程中，只要沒隱藏就會被重複偵測一直加分喔！"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Detective Debugging & Upgrades -->
+    <section id="challenges" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">5</span> 程式小偵探：抓蟲與升級挑戰！</h2>
+          <p class="section-desc">我們仔細檢查了原本的 <code>接蘋果.sb3</code>，發現裡面藏著 1 個小 Bug 和 3 個超棒的升級空間！敢不敢挑戰改寫？</p>
+        </div>
+      </div>
+
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <span class="challenge-tag tag-bug">🔍 抓蟲任務 1</span>
+          <h3>神祕消失的 10 秒鐘！</h3>
+          <p>開場文字寫著「<strong>時間 60 秒</strong>」，但玩完卻發現時間只數到 <strong>50 秒</strong>就停了！你能找出是哪個角色寫錯了嗎？</p>
+          <button type="button" class="btn btn-secondary btn-sm toggle-hint">💡 看偵探解答</button>
+          <div class="hint-box">
+            <strong>抓到 Bug 了！</strong><br>
+            打開 <strong>Parrot（鸚鵡）</strong> 的計時器程式，把 <code>重複直到 &lt;時間 = 50&gt;</code> 裡的 <code>50</code> 改成 <code>60</code>，就跟開場說明一致啦！
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <span class="challenge-tag tag-sound">🔊 升級任務 2</span>
+          <h3>喚醒藏起來的咬蘋果音效！</h3>
+          <p>其實專案的蘋果角色裡早就存了 <code>Chomp</code>（喀滋聲）、閃電裡也有 <code>Pop</code> 音效，但沒有放到積木裡！</p>
+          <button type="button" class="btn btn-secondary btn-sm toggle-hint">💡 看升級提示</button>
+          <div class="hint-box">
+            <strong>加上聲音更有臨場感：</strong><br>
+            到紫色「音效」區，在蘋果的 <code>分數改變 1</code> 下面加上 <code>播放音效 [Chomp]</code>（不要選「播放直到結束」，才不會卡住程式喔！）。
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <span class="challenge-tag tag-feel">🦀 升級任務 3</span>
+          <h3>讓螃蟹走路更絲滑！</h3>
+          <p>試玩時有沒有覺得螃蟹走起來一頓一頓的？因為按方向鍵的 <code>如果</code> 裡面放了 <code>等待 0.1 秒</code>，把移動也一起停住了！</p>
+          <button type="button" class="btn btn-secondary btn-sm toggle-hint">💡 看升級提示</button>
+          <div class="hint-box">
+            <strong>高手拆解法：</strong><br>
+            把螃蟹程式裡的 <code>等待 0.1 秒</code> 拿掉，把 <code>x 改變 10</code> 改成 <code>x 改變 6</code>（向左改 <code>-6</code>），移動立刻變超級順暢！
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <span class="challenge-tag tag-boss">⏱️ 魔王挑戰 4</span>
+          <h3>改成「60 秒倒數計時」！</h3>
+          <p>現在的碼表是從 0 往上數到 60。如果你想讓畫面像比賽一樣從 <strong>60 倒數到 0</strong>，要改哪 3 個地方？</p>
+          <button type="button" class="btn btn-secondary btn-sm toggle-hint">💡 看魔王解法</button>
+          <div class="hint-box">
+            <strong>只要改這 3 個數字：</strong><br>
+            1. <code>變數 [時間] 設為 (60)</code><br>
+            2. <code>重複直到 &lt;(時間) = (0)&gt;</code><br>
+            3. <code>變數 [時間] 改變 (-1)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    依據 <strong>接蘋果.sb3</strong> 實際程式積木製作｜國小六年級 Scratch 3.0 互動教學網頁（支援離線單檔開啟與平板觸控）
+  </footer>
+
+  <script>
+    /* =======================================================
+       1. TABS & PROGRESS TRACKING (Saved in localStorage)
+       ======================================================= */
+    const STORAGE_KEY = 'scratch_catch_apple_g6_done_v1';
+    let doneLessons = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) doneLessons = new Set(saved);
+    } catch (e) {}
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.lesson-panel');
+    const doneToggles = document.querySelectorAll('.done-toggle');
+
+    function activateLesson(id) {
+      tabBtns.forEach(btn => {
+        const isMatch = btn.dataset.target === id;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      panels.forEach(p => {
+        p.classList.toggle('active', p.id === id);
+      });
+    }
+
+    function updateProgressUI() {
+      const total = 5;
+      const count = doneLessons.size;
+      document.getElementById('progressText').textContent = `${count}/${total}`;
+      document.getElementById('progressFill').style.width = `${(count / total) * 100}%`;
+
+      tabBtns.forEach(btn => {
+        btn.classList.toggle('done', doneLessons.has(btn.dataset.target));
+      });
+
+      doneToggles.forEach(btn => {
+        const lid = btn.dataset.lesson;
+        const num = lid.split('-')[1];
+        if (doneLessons.has(lid)) {
+          btn.textContent = `🎉 關卡 ${num} 已完成！（點此取消）`;
+          btn.classList.remove('btn-success');
+          btn.classList.add('btn-secondary');
+        } else {
+          btn.textContent = `✅ 關卡 ${num} 我拼好了！`;
+          btn.classList.add('btn-success');
+          btn.classList.remove('btn-secondary');
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneLessons]));
+      } catch (e) {}
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateLesson(btn.dataset.target));
+    });
+
+    document.querySelectorAll('.next-lesson').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateLesson(btn.dataset.next);
+        document.getElementById('lessons').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.sprite-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.jump;
+        if (target) {
+          activateLesson(target);
+          document.getElementById('lessons').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    doneToggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lid = btn.dataset.lesson;
+        if (doneLessons.has(lid)) doneLessons.delete(lid);
+        else doneLessons.add(lid);
+        updateProgressUI();
+      });
+    });
+
+    updateProgressUI();
+
+    /* =======================================================
+       2. QUIZ LOGIC
+       ======================================================= */
+    const quizAnsweredCorrect = new Set();
+
+    document.querySelectorAll('.quiz-card').forEach(card => {
+      const qid = card.dataset.q;
+      const ans = card.dataset.ans;
+      const fb = card.querySelector('.quiz-feedback');
+      const opts = card.querySelectorAll('.quiz-opt');
+
+      opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const choice = opt.dataset.choice;
+          opts.forEach(o => o.classList.remove('correct', 'wrong'));
+
+          if (choice === ans) {
+            opt.classList.add('correct');
+            fb.textContent = '🎉 ' + fb.dataset.ok;
+            fb.className = 'quiz-feedback show ok';
+            quizAnsweredCorrect.add(qid);
+          } else {
+            opt.classList.add('wrong');
+            fb.textContent = '🤔 ' + fb.dataset.no;
+            fb.className = 'quiz-feedback show no';
+          }
+          document.getElementById('quizScoreBadge').textContent = `已答對：${quizAnsweredCorrect.size} / 4 題`;
+        });
+      });
+    });
+
+    /* =======================================================
+       3. DETECTIVE HINTS TOGGLE
+       ======================================================= */
+    document.querySelectorAll('.toggle-hint').forEach(btn => {
+      btn.dataset.origLabel = btn.textContent;
+      btn.addEventListener('click', () => {
+        const box = btn.nextElementSibling;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? '🙈 收起內容' : btn.dataset.origLabel;
+      });
+    });
+
+    /* =======================================================
+       4. FAITHFUL HTML5 SCRATCH 3.0 SIMULATOR (480x360)
+          Matches 接蘋果.sb3 exact coordinates & mechanics!
+       ======================================================= */
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Scratch coords (-240..240, -180..180) -> Canvas coords (0..480, 0..360)
+    const sx = x => x + 240;
+    const sy = y => 180 - y;
+
+    const keys = { left: false, right: false };
+    let showRadar = false;
+
+    const state = {
+      phase: 'title', // 'title' | 'playing' | 'gameover'
+      score: 0,
+      time: 0,
+      timeLimit: 50, // Faithful to 接蘋果.sb3 (repeat until time = 50)
+      timerAcc: 0,
+      parrot: { x: 0, y: 122, dir: 1, frame: 0, moveAcc: 0 },
+      crab: { x: 0, y: -163, frame: 0, moveAcc: 0 },
+      apple: { x: 0, y: 122, visible: false, waitTimer: 1.0, phase: 'wait' },
+      lightning: { x: 0, y: 122, visible: false, waitTimer: 3.5, phase: 'wait' },
+      floats: [] // visual +1 / -1 popups
+    };
+
+    function resetToFlag() {
+      state.phase = 'title';
+      state.score = 0;
+      state.time = 0;
+      state.timerAcc = 0;
+      state.parrot = { x: 55, y: 122, dir: -1, frame: 0, moveAcc: 0 };
+      state.crab = { x: 0, y: -163, frame: 0, moveAcc: 0 };
+      state.apple = { x: 55, y: 122, visible: false, waitTimer: 1.0, phase: 'wait' };
+      state.lightning = { x: 55, y: 122, visible: false, waitTimer: 3.5, phase: 'wait' };
+      state.floats = [];
+      updateTelemetry();
+    }
+
+    function startGame() {
+      state.phase = 'playing';
+      state.score = 0;
+      state.time = 0;
+      state.timerAcc = 0;
+      state.parrot = { x: 0, y: 122, dir: 1, frame: 0, moveAcc: 0 };
+      state.crab = { x: 0, y: -163, frame: 0, moveAcc: 0 };
+      state.apple = {
+        x: 0, y: 122, visible: false,
+        waitTimer: 0.5 + Math.random() * 1.5,
+        phase: 'wait'
+      };
+      state.lightning = {
+        x: 0, y: 122, visible: false,
+        waitTimer: 3 + Math.random() * 2,
+        phase: 'wait'
+      };
+      state.floats = [];
+      updateTelemetry();
+    }
+
+    function updateTelemetry() {
+      document.getElementById('telScore').textContent = state.score;
+      document.getElementById('telTime').textContent = `${state.time} 秒`;
+      document.getElementById('telCrab').textContent = `(${Math.round(state.crab.x)}, ${state.crab.y})`;
+      document.getElementById('telParrot').textContent = `(${Math.round(state.parrot.x)}, ${state.parrot.y})`;
+    }
+
+    // Keyboard controls (only prevent default when actively playing or pressing space near game)
+    window.addEventListener('keydown', e => {
+      if (e.code === 'ArrowLeft') {
+        keys.left = true;
+        if (state.phase === 'playing') e.preventDefault();
+      }
+      if (e.code === 'ArrowRight') {
+        keys.right = true;
+        if (state.phase === 'playing') e.preventDefault();
+      }
+      if (e.code === 'Space') {
+        // Avoid hijacking spacebar when focused on a button
+        if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+        e.preventDefault();
+        startGame();
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      if (e.code === 'ArrowLeft') keys.left = false;
+      if (e.code === 'ArrowRight') keys.right = false;
+    });
+
+    // Touch / Mouse pad buttons
+    function bindPad(el, dirKey) {
+      const start = e => { e.preventDefault(); keys[dirKey] = true; el.classList.add('active'); };
+      const end = () => { keys[dirKey] = false; el.classList.remove('active'); };
+      el.addEventListener('mousedown', start);
+      el.addEventListener('touchstart', start, { passive: false });
+      window.addEventListener('mouseup', end);
+      el.addEventListener('touchend', end);
+      el.addEventListener('touchcancel', end);
+    }
+    bindPad(document.getElementById('padLeft'), 'left');
+    bindPad(document.getElementById('padRight'), 'right');
+
+    document.getElementById('btnStartGame').addEventListener('click', startGame);
+    document.getElementById('btnResetGame').addEventListener('click', resetToFlag);
+    document.getElementById('toggleRadar').addEventListener('change', e => {
+      showRadar = e.target.checked;
+    });
+
+    // Drawing helpers
+    function drawDesertBackdrop() {
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, 230);
+      sky.addColorStop(0, '#7DD3FC');
+      sky.addColorStop(1, '#FEF08A');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 480, 360);
+
+      // Sun
+      ctx.fillStyle = '#FDE047';
+      ctx.beginPath();
+      ctx.arc(415, 58, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Distant hills
+      ctx.fillStyle = '#FDBA74';
+      ctx.beginPath();
+      ctx.moveTo(0, 235);
+      ctx.quadraticCurveTo(110, 175, 235, 225);
+      ctx.quadraticCurveTo(360, 170, 480, 230);
+      ctx.lineTo(480, 360);
+      ctx.lineTo(0, 360);
+      ctx.closePath();
+      ctx.fill();
+
+      // Foreground desert sand
+      ctx.fillStyle = '#FCD34D';
+      ctx.beginPath();
+      ctx.moveTo(0, 265);
+      ctx.quadraticCurveTo(160, 240, 310, 265);
+      ctx.quadraticCurveTo(410, 280, 480, 255);
+      ctx.lineTo(480, 360);
+      ctx.lineTo(0, 360);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cactus left & right
+      drawCactus(62, 242, 0.9);
+      drawCactus(428, 252, 0.72);
+    }
+
+    function drawCactus(x, y, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#15803D';
+      ctx.beginPath();
+      ctx.roundRect(-8, -42, 16, 56, 8);
+      ctx.roundRect(-22, -28, 16, 10, 5);
+      ctx.roundRect(-22, -40, 10, 20, 5);
+      ctx.roundRect(6, -22, 16, 10, 5);
+      ctx.roundRect(12, -34, 10, 20, 5);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawParrot(x, y, dir, frame) {
+      ctx.save();
+      ctx.translate(sx(x), sy(y));
+      ctx.scale(dir, 1);
+
+      // Wing (flaps between frame 0 & 1)
+      ctx.fillStyle = '#16A34A';
+      ctx.beginPath();
+      if (frame === 0) {
+        ctx.ellipse(-8, -14, 18, 8, -0.5, 0, Math.PI * 2);
+      } else {
+        ctx.ellipse(-8, 8, 18, 8, 0.45, 0, Math.PI * 2);
+      }
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = '#22C55E';
+      ctx.beginPath();
+      ctx.ellipse(-2, 2, 17, 11, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tail
+      ctx.fillStyle = '#0EA5E9';
+      ctx.beginPath();
+      ctx.moveTo(-17, 3);
+      ctx.lineTo(-32, -2);
+      ctx.lineTo(-30, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.arc(12, -6, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Beak
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.moveTo(20, -8);
+      ctx.lineTo(30, -3);
+      ctx.lineTo(20, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Eye
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(15, -8, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.arc(16, -8, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawCrab(x, y, frame) {
+      ctx.save();
+      ctx.translate(sx(x), sy(y));
+
+      // Legs
+      ctx.strokeStyle = '#B91C1C';
+      ctx.lineWidth = 3;
+      const legOffset = frame === 0 ? 0 : 3;
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(side * 14, 6);
+        ctx.lineTo(side * 24, 12 + legOffset);
+        ctx.moveTo(side * 10, 9);
+        ctx.lineTo(side * 18, 16 - legOffset);
+        ctx.stroke();
+      }
+
+      // Claws (open/close slightly)
+      ctx.fillStyle = '#DC2626';
+      const clawY = frame === 0 ? -12 : -16;
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(side * 22, clawY, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Shell body
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 20, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes
+      for (const side of [-1, 1]) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(side * 8, -9, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath();
+        ctx.arc(side * 8, -9, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Smile
+      ctx.strokeStyle = '#7F1D1D';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 2, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawApple(x, y) {
+      ctx.save();
+      ctx.translate(sx(x), sy(y));
+      ctx.fillStyle = '#EC1C2C';
+      ctx.beginPath();
+      ctx.arc(0, 2, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#78350F';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -8);
+      ctx.lineTo(3, -14);
+      ctx.stroke();
+      ctx.fillStyle = '#22C55E';
+      ctx.beginPath();
+      ctx.ellipse(6, -10, 5, 3, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLightning(x, y) {
+      ctx.save();
+      ctx.translate(sx(x), sy(y));
+      ctx.fillStyle = '#FAEC00';
+      ctx.strokeStyle = '#B45309';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(4, -22);
+      ctx.lineTo(-10, 0);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(-6, 22);
+      ctx.lineTo(11, -3);
+      ctx.lineTo(1, -3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMonitor(x, y, label, val) {
+      ctx.save();
+      ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+      const labelW = ctx.measureText(label).width;
+      const valStr = String(val);
+      const valW = Math.max(26, ctx.measureText(valStr).width + 12);
+      const totalW = labelW + valW + 20;
+
+      ctx.fillStyle = '#E5ECF4';
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x, y, totalW, 24, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#334155';
+      ctx.fillText(label, x + 8, y + 16);
+
+      ctx.fillStyle = '#FF8C1A';
+      ctx.beginPath();
+      ctx.roundRect(x + labelW + 14, y + 3, valW, 18, 5);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.fillText(valStr, x + labelW + 14 + valW / 2, y + 16);
+      ctx.restore();
+    }
+
+    function drawRadar() {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      // X axis (y=0)
+      ctx.beginPath(); ctx.moveTo(0, 180); ctx.lineTo(480, 180); ctx.stroke();
+      // Y axis (x=0)
+      ctx.beginPath(); ctx.moveTo(240, 0); ctx.lineTo(240, 360); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.fillStyle = '#0369A1';
+      ctx.fillText('(0,0)', 244, 175);
+      ctx.fillText('x=-240', 6, 175);
+      ctx.fillText('x=+240', 430, 175);
+      ctx.fillText('y=+180', 244, 14);
+      ctx.fillText('y=-180', 244, 354);
+
+      // Crab live coord badge
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+      ctx.beginPath();
+      ctx.roundRect(sx(state.crab.x) - 42, sy(state.crab.y) - 36, 84, 18, 5);
+      ctx.fill();
+      ctx.fillStyle = '#38BDF8';
+      ctx.textAlign = 'center';
+      ctx.fillText(`x:${Math.round(state.crab.x)} y:${state.crab.y}`, sx(state.crab.x), sy(state.crab.y) - 23);
+      ctx.restore();
+    }
+
+    function drawStartText() {
+      // Faithful to Sprite1 SVG at (26, -73)
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+      ctx.strokeStyle = '#9966FF';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(62, 194, 356, 78, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#7C3AED';
+      ctx.font = 'bold 19px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('時間60秒，接到蘋果加1分', 240, 226);
+      ctx.fillText('被電擊中扣1分，按空白鍵開始', 240, 256);
+      ctx.restore();
+    }
+
+    function drawGameOver() {
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.fillRect(0, 0, 480, 360);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(96, 108, 288, 144, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#1E293B';
+      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⏱️ 時間到！停止全部', 240, 152);
+
+      ctx.fillStyle = '#EA580C';
+      ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+      ctx.fillText(`最終得分：${state.score} 分`, 240, 192);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+      ctx.fillText('按「空白鍵」或點「開始遊戲」再玩一次', 240, 228);
+      ctx.restore();
+    }
+
+    // Scratch runs ~30 FPS for block loops; we simulate with dt cleanly
+    let lastTs = performance.now();
+    let dropStepAcc = 0;
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      if (state.phase === 'playing') {
+        // 1. Parrot timer (every 1s, until time == 50)
+        state.timerAcc += dt;
+        if (state.timerAcc >= 1) {
+          state.timerAcc -= 1;
+          state.time += 1;
+          if (state.time >= state.timeLimit) {
+            state.phase = 'gameover';
+          }
+        }
+
+        // 2. Parrot movement (move 5, wait 0.2s, next costume, bounce on edge)
+        state.parrot.moveAcc += dt;
+        if (state.parrot.moveAcc >= 0.2) {
+          state.parrot.moveAcc -= 0.2;
+          state.parrot.x += state.parrot.dir * 5;
+          state.parrot.frame = 1 - state.parrot.frame;
+          if (state.parrot.x >= 205) { state.parrot.x = 205; state.parrot.dir = -1; }
+          if (state.parrot.x <= -205) { state.parrot.x = -205; state.parrot.dir = 1; }
+        }
+
+        // 3. Crab movement (if key pressed: next costume, wait 0.1s, change x by +-10)
+        state.crab.moveAcc += dt;
+        if (state.crab.moveAcc >= 0.1) {
+          if (keys.right) {
+            state.crab.moveAcc = 0;
+            state.crab.frame = 1 - state.crab.frame;
+            state.crab.x = Math.min(215, state.crab.x + 10);
+          } else if (keys.left) {
+            state.crab.moveAcc = 0;
+            state.crab.frame = 1 - state.crab.frame;
+            state.crab.x = Math.max(-215, state.crab.x - 10);
+          }
+        }
+
+        // 4. Apple & Lightning drop (Scratch runs ~30 ticks/sec)
+        dropStepAcc += dt;
+        while (dropStepAcc >= 1 / 30) {
+          dropStepAcc -= 1 / 30;
+
+          // Apple
+          if (state.apple.phase === 'wait') {
+            state.apple.waitTimer -= 1 / 30;
+            if (state.apple.waitTimer <= 0) {
+              state.apple.x = state.parrot.x;
+              state.apple.y = state.parrot.y;
+              state.apple.visible = true;
+              state.apple.phase = 'fall';
+            }
+          } else {
+            state.apple.y -= 5;
+            if (state.apple.visible) {
+              const dx = Math.abs(state.apple.x - state.crab.x);
+              const dy = Math.abs(state.apple.y - state.crab.y);
+              if (dx < 30 && dy < 24) {
+                state.score += 1;
+                state.apple.visible = false;
+                state.floats.push({ x: state.crab.x, y: state.crab.y + 22, text: '+1', color: '#16A34A', life: 0.7 });
+              }
+            }
+            if (state.apple.y <= -175) {
+              state.apple.visible = false;
+              state.apple.phase = 'wait';
+              state.apple.waitTimer = 0.5 + Math.random() * 1.5;
+            }
+          }
+
+          // Lightning
+          if (state.lightning.phase === 'wait') {
+            state.lightning.waitTimer -= 1 / 30;
+            if (state.lightning.waitTimer <= 0) {
+              state.lightning.x = state.parrot.x;
+              state.lightning.y = state.parrot.y;
+              state.lightning.visible = true;
+              state.lightning.phase = 'fall';
+            }
+          } else {
+            state.lightning.y -= 10;
+            if (state.lightning.visible) {
+              const dx = Math.abs(state.lightning.x - state.crab.x);
+              const dy = Math.abs(state.lightning.y - state.crab.y);
+              if (dx < 28 && dy < 30) {
+                state.score -= 1;
+                state.lightning.visible = false;
+                state.floats.push({ x: state.crab.x, y: state.crab.y + 22, text: '-1', color: '#DC2626', life: 0.7 });
+              }
+            }
+            if (state.lightning.y <= -175) {
+              state.lightning.visible = false;
+              state.lightning.phase = 'wait';
+              state.lightning.waitTimer = 3 + Math.random() * 2;
+            }
+          }
+        }
+
+        // Update floating score texts
+        state.floats.forEach(f => { f.y += 28 * dt; f.life -= dt; });
+        state.floats = state.floats.filter(f => f.life > 0);
+
+        updateTelemetry();
+      }
+
+      // Render Frame
+      drawDesertBackdrop();
+      if (showRadar) drawRadar();
+      drawParrot(state.parrot.x, state.parrot.y, state.parrot.dir, state.parrot.frame);
+      if (state.apple.visible) drawApple(state.apple.x, state.apple.y);
+      if (state.lightning.visible) drawLightning(state.lightning.x, state.lightning.y);
+      drawCrab(state.crab.x, state.crab.y, state.crab.frame);
+
+      // Floating +1/-1
+      state.floats.forEach(f => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, f.life / 0.7);
+        ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = f.color;
+        ctx.textAlign = 'center';
+        ctx.fillText(f.text, sx(f.x), sy(f.y));
+        ctx.restore();
+      });
+
+      // Scratch variable monitors (top-left 分數, top-right 時間)
+      drawMonitor(8, 8, '分數', state.score);
+      drawMonitor(382, 8, '時間', state.time);
+
+      if (state.phase === 'title') drawStartText();
+      if (state.phase === 'gameover') drawGameOver();
+
+      requestAnimationFrame(tick);
+    }
+
+    resetToFlag();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
